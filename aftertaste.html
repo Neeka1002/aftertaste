@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aftertaste</title>
+<meta name="claude:search" content="A reflective digital wellbeing app where you check in before and after using an app, noting intention, hoped-for feelings, mood, energy, focus, body sensations and a written reflection. A four-quadrant map sorts platforms into nourishing, rich but heavy, sugar rush and draining, and it offers behavioral insights on platforms, intentions, time spent and emotional outcomes. Minimal, light pink and lavender design with drifting blobs that follow the pointer, a hold-to-breathe orb, ripples on tap, a daily digital nutrition label, cravings tracking, links that phone automations can open before and after other apps, and light and dark modes, like a mood journal or mindful screen time tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap">
+<style>
+:root{--bg:#fbf6fc;--card:rgba(255,255,255,.62);--ink:#2e2440;--mute:#8a7f9c;--line:#ecdff2;--clay:#e07fb0;--amber:#f6b694;--lav:#a084e8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17131f;--card:rgba(38,30,50,.66);--ink:#f2ebf8;--mute:#a99bbd;--line:#3b2f4c;--clay:#f08cc0;--amber:#f5b896;--lav:#b79cf5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17131f;--card:rgba(38,30,50,.66);--ink:#f2ebf8;--mute:#a99bbd;--line:#3b2f4c;--clay:#f08cc0;--amber:#f5b896;--lav:#b79cf5;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;font-weight:400;overflow-x:hidden;transition:background .8s,color .8s}
+.blob{position:fixed;z-index:-1;width:46vmax;height:46vmax;filter:blur(60px);opacity:calc(.2 + var(--mood,3)*.08);translate:calc(var(--px,0)*var(--k)*1px) calc(var(--py,0)*var(--k)*1px);transition:translate 1.4s cubic-bezier(.2,.8,.2,1),opacity 1.5s;border-radius:42% 58% 63% 37%/45% 38% 62% 55%;animation:morph 26s ease-in-out infinite alternate}
+.b1{--k:1;background:var(--clay);top:-18vmax;left:-14vmax}.b2{--k:-1.4;background:var(--lav);bottom:-20vmax;right:-16vmax;animation-delay:-9s}.b3{--k:2.2;background:var(--amber);top:38%;left:42%;width:30vmax;height:30vmax;animation-delay:-17s}
+.ripple{position:fixed;z-index:-1;pointer-events:none;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(var(--lav),transparent 70%);animation:bloom 1.6s ease-out forwards}
+@keyframes bloom{from{transform:scale(.2);opacity:.6}to{transform:scale(9);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes morph{50%{border-radius:61% 39% 35% 65%/58% 62% 38% 42%;transform:translate(4vmax,3vmax) scale(1.08)}100%{border-radius:38% 62% 56% 44%/40% 55% 45% 60%;transform:translate(-3vmax,2vmax) scale(.95)}}
+.orb.hold{animation:none;transform:scale(1.45)}.orb.out{animation:none;transform:scale(.85)}
+.orb{width:calc(56px + var(--en,3)*10px);height:calc(56px + var(--en,3)*10px);margin:6px auto 8px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;transition:width 1.2s,height 1.2s,transform 4s cubic-bezier(.3,0,.2,1);border-radius:47% 53% 52% 48%/55% 45% 55% 45%;background:radial-gradient(circle at 35% 35%,var(--amber),var(--clay) 60%,var(--lav));animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.86);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+@media (prefers-reduced-motion:reduce){.blob,.orb,section{animation:none}}
+main{max-width:600px;margin:0 auto;padding:28px 20px 60px}
+header{position:relative;text-align:center;margin-bottom:26px}
+h1{font-weight:300;font-size:2.3rem;letter-spacing:-.05em;margin:0 0 14px}
+h2{font-weight:500;font-size:1.5rem;letter-spacing:-.03em;margin:0}
+.theme{position:absolute;right:0;top:4px;border:0;width:40px;height:40px;border-radius:50%;background:var(--card);color:var(--ink);font-size:1.05rem;cursor:pointer}
+h3{font-weight:500;font-size:1.05rem;margin:28px 0 10px}
+nav{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:var(--card);backdrop-filter:blur(12px)}
+nav button{border:0;background:none;color:var(--mute);font:inherit;padding:8px 16px;border-radius:999px;cursor:pointer}
+nav button.on{background:var(--ink);color:var(--bg)}
+section{background:var(--card);backdrop-filter:blur(18px);border-radius:36px 30px 40px 32px;padding:28px 24px;box-shadow:0 20px 60px -30px var(--lav);animation:rise .8s cubic-bezier(.2,.8,.2,1)}
+.mute{color:var(--mute);margin:4px 0 0}.c{text-align:center}
+label{display:block;margin:26px 0 10px;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:.95rem;padding:8px 15px;border-radius:999px;cursor:pointer;transition:all .4s}
+.chip:hover{border-color:var(--lav)}
+.chip.on{background:var(--clay);border-color:var(--clay);color:var(--bg);transform:scale(1.04)}
+.dots{gap:2px;align-items:center}
+.dot{border:0;width:48px;height:48px;padding:0;display:grid;place-items:center}
+.dot i{display:block;border-radius:50%;background:var(--line);transition:all .5s}
+.dot.on{background:none}.dot.on i{background:radial-gradient(circle at 35% 35%,var(--amber),var(--clay))}
+.ends{display:flex;justify-content:space-between;width:248px;font-size:.8rem;color:var(--mute)}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;padding:12px 14px;border-radius:20px;resize:vertical}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.primary{display:block;width:100%;margin-top:30px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:400;font-size:1.05rem;padding:15px;border-radius:999px;cursor:pointer}
+.ghost{display:block;margin:12px auto 0;border:0;background:none;color:var(--mute);font:inherit;font-style:italic;text-decoration:underline;cursor:pointer}
+.err{color:var(--clay);text-align:center;min-height:1.6em;margin:8px 0 0;font-style:italic}
+.session{text-align:center;color:var(--mute);font-style:italic;margin-bottom:14px}
+.chart{overflow-x:auto}svg text{fill:var(--mute);font:12px Manrope,system-ui,sans-serif}
+.lead{font-size:1.15rem;font-weight:500;letter-spacing:-.01em;margin:10px 0 4px}
+.bar{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:center;margin:8px 0;font-size:.95rem}
+.track{position:relative;height:12px;border-radius:999px;background:var(--line)}
+.track span{position:absolute;top:0;height:100%;border-radius:999px}
+.track:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
+.note{color:var(--mute);font-size:.88rem;margin:0}
+p.s{margin:6px 0}.words{line-height:2.1}.words span{margin-right:14px;font-weight:500}
+blockquote{margin:12px 0;padding-left:14px;border-left:2px solid var(--lav)}
+blockquote small{display:block;color:var(--mute);font-style:normal}
+.nf{max-width:340px;margin:0 auto;border:2px solid var(--ink);padding:10px 12px;background:var(--bg);font-size:.92rem}
+.nf h2{font-weight:600;font-size:1.9rem;letter-spacing:-.04em;line-height:1.05;margin:0 0 6px}
+.nf .r{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--ink);padding:4px 0}
+.nf .t{border-top:8px solid var(--ink)}.nf .m{border-top:4px solid var(--ink)}
+.nf b{font-weight:600}
+.nf .fine{font-size:.78rem;color:var(--mute);border-top:4px solid var(--ink);padding-top:6px;margin:0}
+.day{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px;font-weight:500}
+.day button{border:1px solid var(--line);background:none;color:var(--ink);width:40px;height:40px;border-radius:50%;font:inherit;font-size:1.2rem;cursor:pointer}
+.day button:disabled{opacity:.3;cursor:default}
+details.auto{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;font-size:.92rem}
+details.auto summary{cursor:pointer;color:var(--mute)}
+details.auto code{font-size:.78rem;word-break:break-all;background:var(--line);padding:2px 7px;border-radius:8px}
+</style></head>
+<body><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<main><header><button class="theme" id="theme" type="button"></button><h1>aftertaste</h1>
+<nav><button data-view="checkin" class="on">Check in</button><button data-view="map">Map</button><button data-view="insights">Insights</button><button data-view="label">Label</button></nav></header>
+<section id="checkin"></section><section id="map" hidden></section><section id="insights" hidden></section><section id="label" hidden></section></main>
+<script>
+const U='https://claude.ai/artifact/H3LYKYoFeu4v7oxbq8XQpF',K='aftertaste-v2';let S={entries:[],pending:null};
+try{const r=localStorage.getItem(K);if(r)S=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const APPS=['Instagram','TikTok','YouTube','Reddit','News','X','Podcasts','Games'],INT=['Connect','Learn','Relax','Kill time','Escape','Create'],
+CRAVE=['Rest','Company','Novelty','Comfort','Stimulation','Escape','Validation','Quiet','Meaning'],HOPE=['Calm','Connected','Inspired','Informed','Entertained','Numb'],FEEL=['Calm','Connected','Inspired','Informed','Energized','Drained','Distracted','Dissatisfied','Anxious','Lonely'],
+BODY=['Settled','Light','Tense','Heavy','Restless','Wired','Tired eyes'],MINS={'Under 5 min':3,'5–15 min':10,'15–30 min':22,'30–60 min':45,'Over an hour':75};
+let sel={};const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const chips=(k,o,m)=>`<div class="chips" data-k="${k}"${m?' data-multi':''}>${o.map(v=>`<button type="button" class="chip" data-v="${v}">${v}</button>`).join('')}</div>`;
+const scale=(k,lo,hi)=>`<div class="chips dots" data-k="${k}">${[1,2,3,4,5].map(n=>`<button type="button" class="chip dot" data-v="${n}" aria-label="${n} of 5"><i style="width:${8+n*6}px;height:${8+n*6}px"></i></button>`).join('')}</div><div class="ends"><span>${lo}</span><span>${hi}</span></div>`;
+const avg=(a,f)=>a.length?a.reduce((s,x)=>s+f(x),0)/a.length:0,grp=(a,f)=>a.reduce((o,x)=>((o[f(x)]=o[f(x)]||[]).push(x),o),{});
+const net=x=>(x.m1-x.m0)+(x.e1-x.e0)+((x.f1-x.f0)||0)*.5+(x.ful-3),fmt=v=>(v>0.05?'+':v<-0.05?'−':'±')+Math.abs(v).toFixed(1);
+const metv=x=>x.met=='Yes'?1:x.met=='Partly'?.5:0;
+document.addEventListener('click',e=>{const n=e.target.closest('nav button');if(n)return show(n.dataset.view);
+ const b=e.target.closest('.chip');if(!b)return;const g=b.parentElement,k=g.dataset.k,v=b.dataset.v;
+ if('multi' in g.dataset){sel[k]=sel[k]||[];const i=sel[k].indexOf(v);i<0?sel[k].push(v):sel[k].splice(i,1);b.classList.toggle('on')}
+ else{sel[k]=v;g.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b))}});
+function show(v){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));['checkin','map','insights','label'].forEach(id=>$('#'+id).hidden=id!==v);({checkin:renderCheck,map:renderMap,insights:renderInsights,label:renderLabel})[v]()}
+function renderCheck(){const el=$('#checkin');sel={};
+ if(!S.pending){el.innerHTML=`<div class="c"><div class="orb"></div><h2>Arrive</h2><p class="mute">Hold the shape to breathe in. Let go to breathe out. Then notice where you are.</p></div>
+ <label>What are you reaching for?</label>${chips('app',APPS)}<label>Why now?</label>${chips('intent',INT)}
+ <label>Underneath that, what are you craving?</label>${chips('crave',CRAVE,1)}
+ <label>What do you hope to feel?</label>${chips('hope',HOPE,1)}
+ <label>Mood</label>${scale('m','Low','Bright')}<label>Energy</label>${scale('e','Depleted','Alive')}<label>Focus</label>${scale('f','Scattered','Clear')}
+ <button class="primary" id="go">Begin</button><p class="err" id="err"></p>
+ <details class="auto"><summary>Make this appear before and after your apps</summary>
+ <p>Aftertaste can’t see your other apps by itself, but your phone can open it for you.</p>
+ <p><b>After, on iPhone:</b> Shortcuts → Automation → New → App. Choose the app, select <i>Is Closed</i>, set it to run immediately, and add the action <i>Open URLs</i> with:<br><code>${U}#after-instagram</code></p>
+ <p><b>Before, on iPhone:</b> make a shortcut that opens <code>${U}#before-instagram</code>, add it to your home screen, and tap it instead of the app’s icon. An <i>Is Opened</i> automation would bring you back here every time you returned to the app.</p>
+ <p><b>Android:</b> in an automation app such as MacroDroid or Tasker, trigger on the app opening and closing and open the same two links.</p>
+ <p class="note">Replace “instagram” with any of: ${APPS.map(a=>a.toLowerCase()).join(', ')}.</p></details>`;
+ $('#go').onclick=()=>{if(!sel.app||!sel.intent||!sel.m||!sel.e||!sel.f)return $('#err').textContent='Choose a place, a reason, and all three circles to begin.';
+  S.pending={app:sel.app,intent:sel.intent,crave:sel.crave||[],hope:sel.hope||[],m0:+sel.m,e0:+sel.e,f0:+sel.f,t:Date.now()};save();renderCheck()};return}
+ const p=S.pending;el.innerHTML=`<p class="session">You went to ${p.app} to ${p.intent.toLowerCase()}${p.hope.length?', hoping to feel '+p.hope.join(' and ').toLowerCase():''}.</p>
+ <div class="c"><div class="orb"></div><h2>Return</h2><p class="mute">Stay with the aftertaste for a moment.</p></div>
+ <label>How long were you there?</label>${chips('mins',Object.keys(MINS))}
+ <label>Mood</label>${scale('m','Low','Bright')}<label>Energy</label>${scale('e','Depleted','Alive')}<label>Focus</label>${scale('f','Scattered','Clear')}
+ <label>How nourishing was it?</label>${scale('ful','Empty','Full')}
+ <label>Did it give you what you came for?</label>${chips('met',['Yes','Partly','No'])}
+ ${p.crave&&p.crave.length?`<label>Did it meet your craving for ${p.crave.join(' and ').toLowerCase()}?</label>${chips('sated',['Yes','A little','No'])}`:''}
+ <label>Would you choose it again?</label>${chips('again',['Yes','Maybe','No'])}
+ <label>What emotions linger?</label>${chips('feel',FEEL,1)}
+ <label>What do you notice in your body?</label>${chips('body',BODY,1)}
+ <label>What stayed with you?</label><textarea id="note" placeholder="A sentence, an image, a feeling…"></textarea>
+ <button class="primary" id="done">Keep this reflection</button><button class="ghost" id="drop">Let this one go</button><p class="err" id="err"></p>`;
+ $('#done').onclick=()=>{if(!sel.mins||!sel.m||!sel.e||!sel.f||!sel.ful||!sel.met)return $('#err').textContent='Add the time, the four circles, and whether it gave you what you came for.';
+  S.entries.push({...p,mins:MINS[sel.mins],m1:+sel.m,e1:+sel.e,f1:+sel.f,ful:+sel.ful,met:sel.met,again:sel.again||'Maybe',sated:sel.sated||'',feel:sel.feel||[],body:sel.body||[],note:$('#note').value.trim()});S.pending=null;save();show('insights')};
+ $('#drop').onclick=()=>{S.pending=null;save();renderCheck()}}
+function seed(){const P={Instagram:[-1,-1,-1,2,'Kill time',['Connected'],['Distracted','Lonely'],['Restless'],35,'Everyone seemed further along than me.'],
+ TikTok:[-1,-2,-2,2,'Relax',['Calm'],['Drained','Distracted'],['Tired eyes','Wired'],55,'Lost an hour and can’t name one thing I saw.'],
+ YouTube:[0,0,0,3,'Learn',['Informed'],['Informed','Distracted'],['Settled'],25,'The first video was good. The next four weren’t.'],
+ Podcasts:[1,1,1,4,'Learn',['Inspired'],['Inspired','Calm'],['Light'],30,'Walked and listened. Felt like company.'],
+ News:[-1,-1,0,2,'Learn',['Informed'],['Anxious','Informed'],['Tense'],15,'Shoulders up by my ears.'],
+ Games:[1,0,1,4,'Escape',['Entertained'],['Energized','Connected'],['Settled'],40,'Laughed with friends on voice chat.']};
+ const CV={Instagram:['Company','Validation'],TikTok:['Rest','Escape'],YouTube:['Novelty'],Podcasts:['Meaning','Company'],News:['Stimulation'],Games:['Company','Comfort']};
+ const c=v=>Math.max(1,Math.min(5,v)),j=()=>Math.round(Math.random()*2-1);
+ for(const[a,[dm,de,df,f,i,h,fe,bo,mi,no]]of Object.entries(P))for(let n=0;n<4;n++){const m0=3+j(),e0=3+j(),f0=3+j(),ful=c(f+j());
+  S.entries.push({app:a,intent:n==3?'Kill time':i,hope:h,m0,e0,f0,m1:c(m0+dm+j()),e1:c(e0+de+j()),f1:c(f0+df+j()),ful,crave:CV[a],sated:ful>=4?'Yes':ful==3?'A little':'No',mins:Math.max(3,mi+j()*12*(n%2?1:-1)),met:ful>=4?'Yes':ful==3?'Partly':'No',again:ful>=4?'Yes':ful==3?'Maybe':'No',feel:fe,body:bo,note:n?'':no,t:Date.now()-n*864e5})}
+ save();show('insights')}
+const empty=el=>{el.innerHTML=`<div class="c"><div class="orb"></div><h2>Nothing here yet</h2><p class="mute">Each check-in leaves a trace. Reflect a few times, or load sample data to see the shape of it.</p></div><button class="primary" id="seed">Load sample data</button>`;$('#seed').onclick=seed};
+function apps(){return Object.entries(grp(S.entries,x=>x.app)).map(([app,a])=>({app,a,n:a.length,net:avg(a,net),fu:avg(a,x=>x.ful),de:avg(a,x=>x.e1-x.e0),mins:a.reduce((s,x)=>s+(x.mins||0),0)})).sort((p,q)=>q.net-p.net)}
+function renderMap(){const el=$('#map');if(!S.entries.length)return empty(el);
+ const rows=apps(),W=340,H=330,L=8,T=8,cw=W-2*L,ch=H-2*T-22,cx=L+cw/2,cy=T+ch/2,
+ px=v=>cx+Math.max(-3,Math.min(3,v))/3*(cw/2-24),py=v=>cy-(Math.max(1,Math.min(5,v))-3)/2*(ch/2-24);
+ const Q=[['Rich but heavy','fulfilling, but it costs energy',L,T,'--lav'],['Nourishing','fulfilling and energizing',cx,T,'--clay'],['Draining','empty and tiring',L,cy,'--lav'],['Sugar rush','a lift that doesn’t satisfy',cx,cy,'--amber']];
+ const q=r=>r.fu>=3?(r.de>=0?1:0):(r.de>=0?3:2);
+ el.innerHTML=`<h2>Your four quadrants</h2><p class="mute">Higher means more nourishing. Further right means you leave with more energy. Tap a shape to look closer.</p>
+ <div class="chart"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:300px" role="img" aria-label="Four-quadrant map of platforms by nourishment and energy change">
+ ${Q.map(([t,s,x,y,c],i)=>`<rect x="${x+3}" y="${y+3}" width="${cw/2-6}" height="${ch/2-6}" rx="22" fill="var(${c})" opacity=".14"/><text x="${i%2?x+cw/2-16:x+16}" y="${i<2?y+26:y+ch/2-16}" text-anchor="${i%2?'end':'start'}" style="fill:var(--ink);font-weight:600">${t}</text>`).join('')}
+ <text x="${L+6}" y="${H-6}">← drains energy</text><text x="${W-L-6}" y="${H-6}" text-anchor="end">gives energy →</text>
+ ${rows.map((r,i)=>`<g class="pt" data-i="${i}" style="cursor:pointer"><circle cx="${px(r.de)}" cy="${py(r.fu)}" r="${8+Math.min(r.mins/30,12)}" fill="var(${Q[q(r)][4]})" opacity=".65"/><text x="${px(r.de)}" y="${py(r.fu)+4}" text-anchor="middle" style="fill:var(--ink)">${r.app}</text></g>`).join('')}
+ </svg></div><p class="lead c" id="qd" style="min-height:1.6em"></p>
+ ${Q.map((x,i)=>{const a=rows.filter(r=>q(r)==i);return a.length?`<p class="s"><b>${x[0]}</b> <span class="note">(${x[1]})</span>: ${a.map(r=>r.app).join(', ')}</p>`:''}).join('')}
+ <p class="note c">Larger shapes are where more of your time goes.</p>`;
+ el.querySelectorAll('.pt').forEach(g=>g.onclick=()=>{const r=rows[g.dataset.i];$('#qd').textContent=`${r.app} is ${Q[q(r)][0].toLowerCase()}: energy ${fmt(r.de)}, nourishment ${r.fu.toFixed(1)} of 5, ${r.mins} min over ${r.n} visits.`})}
+function renderMapOld(){const el=$('#map');if(!S.entries.length)return empty(el);const rows=apps(),W=340,H=250,px=v=>40+(Math.max(-3,Math.min(3,v))+3)/6*(W-60),py=v=>H-30-(v-1)/4*(H-50);
+ el.innerHTML=`<h2>The shape of your days</h2><p class="mute">Each form is a place you go. Higher means more nourishing; further right means you leave with more energy.</p>
+ <div class="chart"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:300px" role="img" aria-label="Platforms by energy change and nourishment">
+ <text x="${W-20}" y="26" text-anchor="end">nourishing</text><text x="44" y="${H-36}">draining</text><text x="${W/2+10}" y="${H-6}" text-anchor="middle">energy after</text>
+ ${rows.map(r=>`<circle cx="${px(r.de)}" cy="${py(r.fu)}" r="${6+Math.min(r.mins/30,14)}" fill="var(${r.net>=0?'--amber':'--lav'})" opacity=".55"/><text x="${px(r.de)}" y="${py(r.fu)+4}" text-anchor="middle" style="fill:var(--ink)">${r.app}</text>`).join('')}</svg></div>
+ <p class="note c">Larger forms are where more of your time goes.</p>`}
+function renderInsights(){const el=$('#insights'),E=S.entries;if(!E.length)return empty(el);const rows=apps(),tot=E.reduce((s,x)=>s+(x.mins||0),0);
+ const bar=(l,v,sub)=>`<div class="bar"><span>${l}</span><div><div class="track"><span style="${v>=0?'left:50%':'right:50%'};width:${Math.min(Math.abs(v)/4,1)*50}%;background:var(${v>=0?'--amber':'--lav'})"></span></div><p class="note">${sub}</p></div></div>`;
+ const big=rows.slice().sort((p,q)=>q.mins-p.mins)[0],best=rows[0];
+ const ints=Object.entries(grp(E,x=>x.intent)).map(([i,a])=>({i,met:avg(a,metv),net:avg(a,net),n:a.length})).sort((p,q)=>q.met-p.met);
+ const B=[['Under 15 min',x=>x.mins<15],['15 to 45 min',x=>x.mins>=15&&x.mins<45],['45 min or more',x=>x.mins>=45]].map(([l,f])=>{const a=E.filter(f);return{l,n:a.length,dm:avg(a,x=>x.m1-x.m0)}}).filter(b=>b.n);
+ const fc={},bc={};E.forEach(x=>{x.feel.forEach(f=>fc[f]=(fc[f]||0)+1);(x.body||[]).forEach(f=>bc[f]=(bc[f]||0)+1)});const fe=Object.entries(fc).sort((p,q)=>q[1]-p[1]),mx=fe.length?fe[0][1]:1,GOOD=['Calm','Connected','Inspired','Informed','Energized'];
+ const hopes={};E.forEach(x=>(x.hope||[]).forEach(h=>{if(FEEL.includes(h)){hopes[h]=hopes[h]||[0,0];hopes[h][0]++;if(x.feel.includes(h))hopes[h][1]++}}));
+ const again=Object.entries(grp(E,x=>x.app)).map(([a,s])=>[a,avg(s,x=>x.again=='No'?1:0)]).sort((p,q)=>q[1]-p[1])[0];
+ el.innerHTML=`<h2>What your habits reveal</h2><p class="lead">${big.app} holds most of your time${big.app===best.app?', and it gives back.':`, but ${best.app} leaves you feeling best.`}</p><p class="mute">${E.length} reflections across ${Math.round(tot/60*10)/10} hours.</p>
+ <h3>Platforms</h3>${rows.map(r=>bar(r.app,r.net,`${r.n} visits, ${r.mins} min, ${r.net>=0?'you tend to leave lifted':'you tend to leave heavier'}`)).join('')}
+ ${again&&again[1]>=.5?`<p class="s">Half the time or more, you say you wouldn’t choose ${again[0]} again.</p>`:''}
+ <h3>Intentions</h3>${ints.map(x=>`<p class="s">When you go to <i>${x.i.toLowerCase()}</i>, you get what you came for ${Math.round(x.met*100)}% of the time and leave ${x.net>=0?'lighter':'heavier'}.</p>`).join('')}
+ <h3>Time</h3>${B.map(b=>bar(b.l,b.dm*2,`mood ${fmt(b.dm)} on average across ${b.n} visits`)).join('')}
+ ${B.length>1&&B[B.length-1].dm<B[0].dm?'<p class="s">The longer you stay, the further your mood tends to sink.</p>':''}
+ ${crv(E)}<h3>Emotional outcomes</h3><p class="words">${fe.map(([f,n])=>`<span style="font-size:${.9+n/mx*.9}rem;color:var(${GOOD.includes(f)?'--clay':'--lav'})">${f.toLowerCase()}</span>`).join('')}</p>
+ ${Object.entries(hopes).map(([h,[a,b]])=>`<p class="s">You hoped to feel ${h.toLowerCase()} ${a} time${a>1?'s':''}. It arrived ${b}.</p>`).join('')}
+ ${Object.keys(bc).length?`<p class="s">Your body most often reports feeling ${Object.entries(bc).sort((p,q)=>q[1]-p[1]).slice(0,2).map(p=>p[0].toLowerCase()).join(' and ')}.</p>`:''}
+ ${E.some(x=>x.note)?`<h3>In your words</h3>${E.filter(x=>x.note).slice(-3).reverse().map(x=>`<blockquote>${esc(x.note)}<small>after ${x.app}</small></blockquote>`).join('')}`:''}
+ <button class="ghost" id="clr">Clear all reflections</button>`;
+ $('#clr').onclick=e=>{if(e.target.dataset.sure){S={entries:[],pending:null};save();renderInsights()}else{e.target.dataset.sure=1;e.target.textContent='Tap again to erase everything'}}}
+function crv(E){const m={};E.forEach(x=>(x.crave||[]).forEach(c=>(m[c]=m[c]||[]).push(x)));const k=Object.entries(m);if(!k.length)return'';
+ return'<h3>Cravings</h3>'+k.sort((p,q)=>q[1].length-p[1].length).map(([c,a])=>{const top=Object.entries(grp(a,x=>x.app)).sort((p,q)=>q[1].length-p[1].length)[0][0],s=avg(a,x=>x.sated=='Yes'?1:x.sated=='A little'?.5:0);return`<p class="s">When you crave <b>${c.toLowerCase()}</b>, you usually reach for ${top}. It meets that craving ${Math.round(s*100)}% of the time.</p>`}).join('')}
+let dayI=null;
+function renderLabel(){const el=$('#label');if(!S.entries.length)return empty(el);
+ const D=grp(S.entries,x=>new Date(x.t).toDateString()),days=Object.keys(D).sort((a,b)=>new Date(a)-new Date(b));
+ if(dayI==null||dayI>=days.length)dayI=days.length-1;const d=days[dayI],a=D[d],n=a.length,mins=a.reduce((s,x)=>s+(x.mins||0),0);
+ const fc={},bc={},cc={};a.forEach(x=>{x.feel.forEach(f=>fc[f]=(fc[f]||0)+1);(x.body||[]).forEach(f=>bc[f]=(bc[f]||0)+1);(x.crave||[]).forEach(f=>cc[f]=(cc[f]||0)+1)});
+ const top=o=>Object.entries(o).sort((p,q)=>q[1]-p[1]).map(p=>p[0].toLowerCase()).join(', ')||'none noted';
+ const ap=Object.entries(grp(a,x=>x.app)).map(([k,s])=>({k,m:s.reduce((t,x)=>t+(x.mins||0),0),net:avg(s,net)})).sort((p,q)=>q.m-p.m);
+ const r=(l,v,c='')=>`<div class="r ${c}"><span>${l}</span><b>${v}</b></div>`,isT=d===new Date().toDateString(),h=Math.floor(mins/60);
+ el.innerHTML=`<div class="day"><button id="pv" aria-label="Previous day" ${dayI?'':'disabled'}>‹</button><span>${isT?'Today':new Date(d).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</span><button id="nx" aria-label="Next day" ${dayI<days.length-1?'':'disabled'}>›</button></div>
+ <div class="nf"><h2>Digital Nutrition Facts</h2>${r('Servings',n+' session'+(n>1?'s':''))}${r('Total time',h?h+'h '+mins%60+'m':mins+' min')}
+ <div class="r t"><b>Amount per day</b></div>
+ ${r('Nourishment',Math.round(avg(a,x=>x.ful)/5*100)+'%')}${r('Mood',fmt(avg(a,x=>x.m1-x.m0)))}${r('Energy',fmt(avg(a,x=>x.e1-x.e0)))}${r('Focus',fmt(avg(a,x=>(x.f1-x.f0)||0)))}
+ ${r('Intentions met',Math.round(avg(a,metv)*100)+'%')}${r('Would choose again',a.filter(x=>x.again=='Yes').length+' of '+n)}
+ <div class="r m"><b>Sources</b><span>minutes</span></div>
+ ${ap.map(p=>r(`${p.k} <span class="note">${p.net>=0?'nourishing':'draining'}</span>`,p.m)).join('')}
+ <div class="r t"><span><b>Emotional ingredients:</b> ${top(fc)}</span></div>
+ <div class="r"><span><b>Felt in the body:</b> ${top(bc)}</span></div>
+ <div class="r"><span><b>Cravings:</b> ${top(cc)}</span></div>
+ <p class="fine">${ap.length>1?`Most nourishing: ${ap.slice().sort((p,q)=>q.net-p.net)[0].k}. Most costly: ${ap.slice().sort((p,q)=>p.net-q.net)[0].k}. `:''}${isT?'Today’s label fills in as you check in.':''}</p></div>`;
+ $('#pv').onclick=()=>{dayI--;renderLabel()};$('#nx').onclick=()=>{dayI++;renderLabel()}}
+const R=document.documentElement;let th='light';try{th=localStorage.getItem('aftertaste-theme')||'light'}catch(e){}
+const setTh=t=>{R.dataset.theme=t;const b=$('#theme');b.textContent=t=='light'?'☾':'☀';b.setAttribute('aria-label',t=='light'?'Switch to dark mode':'Switch to light mode');try{localStorage.setItem('aftertaste-theme',t)}catch(e){}};
+setTh(th);$('#theme').onclick=()=>setTh(R.dataset.theme=='light'?'dark':'light');
+addEventListener('pointermove',e=>{R.style.setProperty('--px',(e.clientX/innerWidth-.5)*60);R.style.setProperty('--py',(e.clientY/innerHeight-.5)*60)});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('pointerdown',e=>{if(still)return;const r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),1700)});
+document.addEventListener('pointerdown',e=>{const o=e.target.closest('.orb');if(!o)return;const h=o.nextElementSibling;h.dataset.o=h.dataset.o||h.textContent;clearTimeout(o._t);o.classList.remove('out');o.classList.add('hold');h.textContent='Breathe in';
+ const up=()=>{o.classList.remove('hold');o.classList.add('out');h.textContent='Breathe out';o._t=setTimeout(()=>{o.classList.remove('out');h.textContent=h.dataset.o},4000);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+document.addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;const k=b.parentElement.dataset.k;if(k=='m')R.style.setProperty('--mood',b.dataset.v);if(k=='e')R.style.setProperty('--en',b.dataset.v)});
+function fromHash(){const m=location.hash.slice(1).match(/^(before|after)-([a-z0-9]+)$/);if(!m)return false;const app=APPS.find(a=>a.toLowerCase()==m[2]);if(!app)return false;
+ if(m[1]=='after'&&(!S.pending||S.pending.app!==app)){S.pending={app,intent:'Wander',crave:[],hope:[],m0:3,e0:3,f0:3,t:Date.now()};save()}
+ if(m[1]=='before'&&S.pending&&S.pending.app!==app){S.pending=null;save()}
+ show('checkin');if(m[1]=='before'&&!S.pending){const b=document.querySelector(`[data-k="app"] [data-v="${app}"]`);b&&b.click()}return true}
+addEventListener('hashchange',fromHash);
+if(!fromHash())renderCheck();
+</script></body></html>
